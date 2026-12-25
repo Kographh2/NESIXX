@@ -1,0 +1,199 @@
+<resources>
+    <string name="app_name">NESIX</string>
+    <string name="app_tagline">Music, in your own rhythm.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_social">Social</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">NESIX</string>
+    <string name="auth_welcome_subtitle">Pure monochrome listening with real-time karaoke lyrics, personal playlists, and lossless audio playback.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_privacy_note">No Spotify or YouTube Music imports. Your playlists stay yours inside NESIX.</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_delete_account">Delete Account</string>
+    <string name="auth_biometric_title">Unlock NESIX</string>
+    <string name="auth_biometric_subtitle">Verify your identity to access your library</string>
+    <string name="auth_use_pin">Use PIN</string>
+    <string name="auth_enter_pin">Enter your 4-digit PIN</string>
+    <string name="auth_wrong_pin">Incorrect PIN. Try again.</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="greeting_night">Late night session</string>
+
+    <!-- Home -->
+    <string name="home_search_hint">What do you want to play?</string>
+    <string name="home_offline_banner">Offline Mode — Showing local &amp; downloaded music</string>
+    <string name="home_hero_label">FEATURED SESSION</string>
+    <string name="home_hero_title">Pure Signal. Zero Noise.</string>
+    <string name="home_hero_subtitle">Stream licensed catalog audio or play your local lossless FLAC &amp; WAV files.</string>
+    <string name="home_import_local">Import Local Audio</string>
+    <string name="home_recently_played">Recently Played</string>
+    <string name="home_continue_listening">Continue Listening</string>
+    <string name="home_favorites">Your Favorites</string>
+    <string name="home_made_for_you">Made For You</string>
+    <string name="home_trending">Popular &amp; Trending</string>
+    <string name="home_new_releases">New Releases</string>
+    <string name="home_trending_artists">Trending Artists</string>
+    <string name="home_your_playlists">Your Playlists</string>
+    <string name="home_offline_collection">Offline Collection</string>
+    <string name="home_retry">Retry</string>
+    <string name="home_empty_catalog">No tracks loaded yet. Pull to refresh or import local audio files.</string>
+
+    <!-- Search -->
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">What do you want to play?</string>
+    <string name="search_browse_all">Browse all</string>
+    <string name="search_recent">Recent searches</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_no_results">No songs found. Try another keyword.</string>
+
+    <!-- Library & Playlists -->
+    <string name="library_title">Library</string>
+    <string name="library_create_playlist">New Playlist</string>
+    <string name="library_liked_songs">Liked Songs</string>
+    <string name="library_downloads">Downloads &amp; Offline</string>
+    <string name="library_local_files">Import Audio Files</string>
+    <string name="library_history">Play History</string>
+    <string name="library_playlists">Your Playlists</string>
+    <string name="library_empty_playlists">Create your first independent NESIX playlist.</string>
+    <string name="playlist_name">Playlist Name</string>
+    <string name="playlist_description">Description</string>
+    <string name="playlist_visibility">Visibility</string>
+    <string name="playlist_private">Private</string>
+    <string name="playlist_public">Public</string>
+    <string name="playlist_collaborative">Collaborative</string>
+    <string name="playlist_create">Create</string>
+    <string name="playlist_save">Save</string>
+    <string name="playlist_cancel">Cancel</string>
+    <string name="playlist_delete">Delete Playlist</string>
+    <string name="playlist_duplicate">Duplicate</string>
+    <string name="playlist_rename">Edit Details</string>
+    <string name="playlist_share">Share Link</string>
+    <string name="playlist_empty_tracks">No tracks yet. Add songs from Search or the Player.</string>
+
+    <!-- Player & Queue -->
+    <string name="player_now_playing">NOW PLAYING</string>
+    <string name="player_queue">Queue</string>
+    <string name="player_lyrics">Lyrics</string>
+    <string name="player_karaoke">Karaoke</string>
+    <string name="player_speed">Speed</string>
+    <string name="player_sleep_timer">Sleep Timer</string>
+    <string name="player_sleep_off">Off</string>
+    <string name="player_add_to_playlist">Add to Playlist</string>
+    <string name="player_download">Download Offline</string>
+    <string name="player_share_track">Share Track</string>
+    <string name="player_equalizer">Equalizer</string>
+    <string name="player_lockscreen_lyrics">Lockscreen Lyrics</string>
+    <string name="player_queue_empty">Queue is empty</string>
+    <string name="player_play_next">Play Next</string>
+    <string name="player_play_later">Play Later</string>
+    <string name="player_remove">Remove</string>
+
+    <!-- Lyrics -->
+    <string name="lyrics_not_available">Lyrics are not available for this track.</string>
+    <string name="lyrics_search_manual">Search Lyrics Manually</string>
+    <string name="lyrics_import_lrc">Import .LRC File</string>
+    <string name="lyrics_offset">Sync Offset</string>
+    <string name="lyrics_karaoke_mode">Karaoke Focus</string>
+    <string name="lyrics_synced_badge">SYNCED LRC</string>
+    <string name="lyrics_plain_badge">PLAIN TEXT</string>
+
+    <!-- Social / Listen Together -->
+    <string name="social_title">Listen Together</string>
+    <string name="social_create_room">Create Room</string>
+    <string name="social_join_room">Join by Code</string>
+    <string name="social_room_code">Room Code</string>
+    <string name="social_room_name">Room Name</string>
+    <string name="social_active_rooms">Your Rooms</string>
+    <string name="social_no_rooms">Create a listening room or join a friend with a code.</string>
+    <string name="social_host_badge">HOST</string>
+    <string name="social_guest_badge">LISTENER</string>
+    <string name="social_leave_room">Leave Room</string>
+    <string name="social_close_room">Close Room</string>
+    <string name="social_sync_now">Sync with Host</string>
+    <string name="social_participants">Participants</string>
+
+    <!-- Equalizer -->
+    <string name="eq_title">Audio Equalizer</string>
+    <string name="eq_enabled">Enable Audio Effects</string>
+    <string name="eq_bass_boost">Bass Boost</string>
+    <string name="eq_virtualizer">Stereo Width</string>
+    <string name="eq_reset">Reset Flat</string>
+    <string name="eq_unavailable">Hardware equalizer attaches automatically once audio playback starts on supported devices.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_lang_system">System</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_id">Bahasa Indonesia</string>
+    <string name="settings_navbar">Liquid Glass Navbar</string>
+    <string name="settings_navbar_floating">Floating Pill</string>
+    <string name="settings_navbar_compact">Compact Height</string>
+    <string name="settings_navbar_labels">Show Tab Labels</string>
+    <string name="settings_navbar_haptics">Haptic Feedback</string>
+    <string name="settings_audio">Audio &amp; Playback</string>
+    <string name="settings_crossfade">Crossfade Duration</string>
+    <string name="settings_audio_quality">Preferred Quality</string>
+    <string name="settings_lockscreen_lyrics">Automatic Lockscreen Lyrics</string>
+    <string name="settings_ls_enable">Enable Lockscreen Lyrics</string>
+    <string name="settings_ls_current">Show Current Line</string>
+    <string name="settings_ls_next">Show Next Line Preview</string>
+    <string name="settings_ls_track_info">Show Track Info</string>
+    <string name="settings_ls_hide_privacy">Hide Lyrics on Secure Lockscreen</string>
+    <string name="settings_ls_note">Uses official Android MediaSession &amp; expanded media notification controls. Appearance varies by OEM lockscreen.</string>
+    <string name="settings_security">Security</string>
+    <string name="settings_biometric_lock">Biometric App Lock</string>
+    <string name="settings_set_pin">Set Fallback PIN</string>
+    <string name="settings_legal">Privacy &amp; Terms</string>
+    <string name="settings_about">About NESIX</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Developer Feedback</string>
+    <string name="feedback_category">Category</string>
+    <string name="feedback_subject">Subject</string>
+    <string name="feedback_description">Description</string>
+    <string name="feedback_include_device">Include device model for diagnostics</string>
+    <string name="feedback_submit">Submit Feedback</string>
+    <string name="feedback_history">Your Submissions</string>
+    <string name="feedback_note">Feedback is saved securely to Firestore and relayed server-side to the developer Telegram bot. No bot tokens are stored in the app.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_share_status">Share listening status</string>
+    <string name="profile_edit">Edit Profile</string>
+
+    <!-- Widgets -->
+    <string name="widget_compact_name">NESIX Compact Player</string>
+    <string name="widget_expanded_name">NESIX Expanded Player</string>
+    <string name="widget_lyrics_name">NESIX Live Lyrics</string>
+    <string name="widget_empty_title">Nothing playing</string>
+    <string name="widget_empty_subtitle">Tap to open NESIX</string>
+
+    <!-- Service -->
+    <string name="notification_channel_name">NESIX Playback</string>
+    <string name="notification_channel_desc">Controls and live lyrics for active playback</string>
+    <string name="cd_artwork">Album artwork</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_next">Next track</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_like">Toggle favorite</string>
+    <string name="cd_shuffle">Toggle shuffle</string>
+    <string name="cd_repeat">Toggle repeat</string>
+    <string name="cd_more">More options</string>
+</resources>

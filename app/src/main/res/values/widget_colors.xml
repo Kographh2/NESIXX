@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nesix_widget_bg">#F5F5F5</color>
+    <color name="nesix_widget_border">#E0E0E0</color>
+    <color name="nesix_widget_text_primary">#000000</color>
+    <color name="nesix_widget_text_secondary">#5A5A5A</color>
+</resources>

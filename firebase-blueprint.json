@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile stored privately per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string", "description": "PII restricted strictly to owner." },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "shareListeningStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "username", "email", "shareListeningStatus", "createdAt", "updatedAt"]
+    },
+    "SavedTrack": {
+      "title": "SavedTrack",
+      "description": "Liked song or playlist track metadata.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sourceProvider": { "type": "string" },
+        "format": { "type": "string" },
+        "sampleRateHz": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "title", "artist", "album", "durationMs", "sourceProvider", "createdAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "Independent NESIX user playlist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["private", "public", "collaborative"] },
+        "favorite": { "type": "boolean" },
+        "trackCount": { "type": "integer" },
+        "totalDurationMs": { "type": "integer" },
+        "shareCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "visibility", "favorite", "trackCount", "totalDurationMs", "shareCode", "createdAt", "updatedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Recently played track history record.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "album": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "sourceProvider": { "type": "string" },
+        "playedPositionMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "title", "artist", "album", "durationMs", "sourceProvider", "playedPositionMs", "createdAt"]
+    },
+    "ListeningRoom": {
+      "title": "ListeningRoom",
+      "description": "Real-time collaborative Listen Together session.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "name": { "type": "string" },
+        "privacy": { "type": "string", "enum": ["open", "invite"] },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "memberUids": { "type": "array" },
+        "currentTrackId": { "type": "string" },
+        "currentTrackTitle": { "type": "string" },
+        "currentTrackArtist": { "type": "string" },
+        "currentTrackAudioUrl": { "type": "string" },
+        "currentTrackArtworkUrl": { "type": "string" },
+        "currentTrackDurationMs": { "type": "integer" },
+        "playbackPlaying": { "type": "boolean" },
+        "playbackPositionMs": { "type": "integer" },
+        "lastReaction": { "type": "string" },
+        "lastReactionBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "roomCode", "name", "privacy", "status", "memberUids", "playbackPlaying", "playbackPositionMs", "createdAt", "updatedAt"]
+    },
+    "FeedbackItem": {
+      "title": "FeedbackItem",
+      "description": "User feedback queued for Cloud Function Telegram forwarding.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["bug", "feature", "ui_ux", "audio", "lyrics", "account", "other"] },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "appVersion": { "type": "string" },
+        "androidVersion": { "type": "string" },
+        "deviceModel": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "received", "in_review", "resolved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "subject", "description", "appVersion", "status", "createdAt", "updatedAt"]
+    },
+    "DownloadMeta": {
+      "title": "DownloadMeta",
+      "description": "Cloud metadata index for locally downloaded audio files.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string" },
+        "title": { "type": "string" },
+        "artist": { "type": "string" },
+        "format": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "title", "artist", "format", "fileSizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences."
+    },
+    "/users/{userId}/likedSongs/{trackId}": {
+      "schema": { "$ref": "#/entities/SavedTrack" },
+      "description": "User liked tracks."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "User independent NESIX playlists."
+    },
+    "/users/{userId}/playlists/{playlistId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/SavedTrack" },
+      "description": "Tracks belonging to a playlist."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Recently played tracks."
+    },
+    "/users/{userId}/downloadsMeta/{trackId}": {
+      "schema": { "$ref": "#/entities/DownloadMeta" },
+      "description": "Metadata for locally downloaded offline audio."
+    },
+    "/listeningRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ListeningRoom" },
+      "description": "Real-time collaborative listening rooms keyed by room code."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackItem" },
+      "description": "User feedback reports forwarded server-side to Telegram."
+    }
+  }
+}

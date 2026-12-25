@@ -1,0 +1,6 @@
+{
+  "name": "NESIX",
+  "description": "Minimalist monochrome Android music player with real-time synchronized karaoke lyrics, custom playlists, audio equalizer, offline playback, and listening rooms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

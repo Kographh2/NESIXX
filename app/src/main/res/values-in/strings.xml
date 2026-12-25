@@ -1,0 +1,199 @@
+<resources>
+    <string name="app_name">NESIX</string>
+    <string name="app_tagline">Music, in your own rhythm.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_search">Cari</string>
+    <string name="nav_library">Koleksi</string>
+    <string name="nav_social">Sosial</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">NESIX</string>
+    <string name="auth_welcome_subtitle">Pengalaman musik monokrom murni dengan lirik karaoke real-time, playlist pribadi, dan audio lossless.</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_privacy_note">Tanpa impor Spotify atau YouTube Music. Playlist Anda sepenuhnya milik Anda di NESIX.</string>
+    <string name="auth_sign_out">Keluar</string>
+    <string name="auth_delete_account">Hapus Akun</string>
+    <string name="auth_biometric_title">Buka NESIX</string>
+    <string name="auth_biometric_subtitle">Verifikasi identitas Anda untuk membuka koleksi musik</string>
+    <string name="auth_use_pin">Gunakan PIN</string>
+    <string name="auth_enter_pin">Masukkan 4 digit PIN Anda</string>
+    <string name="auth_wrong_pin">PIN salah. Silakan coba lagi.</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">Selamat pagi</string>
+    <string name="greeting_afternoon">Selamat siang</string>
+    <string name="greeting_evening">Selamat sore</string>
+    <string name="greeting_night">Sesi larut malam</string>
+
+    <!-- Home -->
+    <string name="home_search_hint">Mau dengarkan apa?</string>
+    <string name="home_offline_banner">Mode Offline — Menampilkan musik lokal &amp; unduhan</string>
+    <string name="home_hero_label">SESI UNGGULAN</string>
+    <string name="home_hero_title">Sinyal Murni. Tanpa Bising.</string>
+    <string name="home_hero_subtitle">Streaming katalog resmi atau putar file lossless FLAC &amp; WAV lokal Anda.</string>
+    <string name="home_import_local">Impor Audio Lokal</string>
+    <string name="home_recently_played">Baru Diputar</string>
+    <string name="home_continue_listening">Lanjutkan Mendengarkan</string>
+    <string name="home_favorites">Favorit Anda</string>
+    <string name="home_made_for_you">Dibuat Untuk Anda</string>
+    <string name="home_trending">Populer &amp; Tren</string>
+    <string name="home_new_releases">Rilis Baru</string>
+    <string name="home_trending_artists">Artis Populer</string>
+    <string name="home_your_playlists">Playlist Anda</string>
+    <string name="home_offline_collection">Koleksi Offline</string>
+    <string name="home_retry">Coba Lagi</string>
+    <string name="home_empty_catalog">Belum ada lagu dimuat. Segarkan atau impor file audio lokal.</string>
+
+    <!-- Search -->
+    <string name="search_title">Cari</string>
+    <string name="search_placeholder">Mau dengarkan apa?</string>
+    <string name="search_browse_all">Jelajahi semua</string>
+    <string name="search_recent">Pencarian terakhir</string>
+    <string name="search_clear">Hapus</string>
+    <string name="search_no_results">Lagu tidak ditemukan. Coba kata kunci lain.</string>
+
+    <!-- Library & Playlists -->
+    <string name="library_title">Koleksi</string>
+    <string name="library_create_playlist">Playlist Baru</string>
+    <string name="library_liked_songs">Lagu Disukai</string>
+    <string name="library_downloads">Unduhan &amp; Offline</string>
+    <string name="library_local_files">Impor File Audio</string>
+    <string name="library_history">Riwayat Putar</string>
+    <string name="library_playlists">Playlist Anda</string>
+    <string name="library_empty_playlists">Buat playlist mandiri NESIX pertama Anda.</string>
+    <string name="playlist_name">Nama Playlist</string>
+    <string name="playlist_description">Deskripsi</string>
+    <string name="playlist_visibility">Visibilitas</string>
+    <string name="playlist_private">Pribadi</string>
+    <string name="playlist_public">Publik</string>
+    <string name="playlist_collaborative">Kolaboratif</string>
+    <string name="playlist_create">Buat</string>
+    <string name="playlist_save">Simpan</string>
+    <string name="playlist_cancel">Batal</string>
+    <string name="playlist_delete">Hapus Playlist</string>
+    <string name="playlist_duplicate">Duplikasi</string>
+    <string name="playlist_rename">Ubah Detail</string>
+    <string name="playlist_share">Bagikan Tautan</string>
+    <string name="playlist_empty_tracks">Belum ada lagu. Tambahkan lagu dari Pencarian atau Pemutar.</string>
+
+    <!-- Player & Queue -->
+    <string name="player_now_playing">SEDANG DIPUTAR</string>
+    <string name="player_queue">Antrean</string>
+    <string name="player_lyrics">Lirik</string>
+    <string name="player_karaoke">Karaoke</string>
+    <string name="player_speed">Kecepatan</string>
+    <string name="player_sleep_timer">Timer Tidur</string>
+    <string name="player_sleep_off">Mati</string>
+    <string name="player_add_to_playlist">Tambah ke Playlist</string>
+    <string name="player_download">Unduh Offline</string>
+    <string name="player_share_track">Bagikan Lagu</string>
+    <string name="player_equalizer">Equalizer</string>
+    <string name="player_lockscreen_lyrics">Lirik Layar Kunci</string>
+    <string name="player_queue_empty">Antrean kosong</string>
+    <string name="player_play_next">Putar Berikutnya</string>
+    <string name="player_play_later">Putar Nanti</string>
+    <string name="player_remove">Hapus</string>
+
+    <!-- Lyrics -->
+    <string name="lyrics_not_available">Lirik belum tersedia untuk lagu ini.</string>
+    <string name="lyrics_search_manual">Cari Lirik Manual</string>
+    <string name="lyrics_import_lrc">Impor File .LRC</string>
+    <string name="lyrics_offset">Offset Sinkron</string>
+    <string name="lyrics_karaoke_mode">Fokus Karaoke</string>
+    <string name="lyrics_synced_badge">LRC SINKRON</string>
+    <string name="lyrics_plain_badge">TEKS BIASA</string>
+
+    <!-- Social / Listen Together -->
+    <string name="social_title">Dengar Bersama</string>
+    <string name="social_create_room">Buat Room</string>
+    <string name="social_join_room">Gabung Kode</string>
+    <string name="social_room_code">Kode Room</string>
+    <string name="social_room_name">Nama Room</string>
+    <string name="social_active_rooms">Room Anda</string>
+    <string name="social_no_rooms">Buat listening room atau gabung bersama teman lewat kode.</string>
+    <string name="social_host_badge">HOST</string>
+    <string name="social_guest_badge">PENDENGAR</string>
+    <string name="social_leave_room">Keluar Room</string>
+    <string name="social_close_room">Tutup Room</string>
+    <string name="social_sync_now">Sinkron ke Host</string>
+    <string name="social_participants">Peserta</string>
+
+    <!-- Equalizer -->
+    <string name="eq_title">Equalizer Audio</string>
+    <string name="eq_enabled">Aktifkan Efek Audio</string>
+    <string name="eq_bass_boost">Penguat Bass</string>
+    <string name="eq_virtualizer">Lebar Stereo</string>
+    <string name="eq_reset">Reset Flat</string>
+    <string name="eq_unavailable">Equalizer perangkat keras aktif otomatis saat audio mulai diputar pada perangkat yang mendukung.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_lang_system">Sistem</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_lang_id">Bahasa Indonesia</string>
+    <string name="settings_navbar">Navbar Liquid Glass</string>
+    <string name="settings_navbar_floating">Pil Mengambang</string>
+    <string name="settings_navbar_compact">Ukuran Ringkas</string>
+    <string name="settings_navbar_labels">Tampilkan Label Tab</string>
+    <string name="settings_navbar_haptics">Umpan Balik Haptik</string>
+    <string name="settings_audio">Audio &amp; Pemutaran</string>
+    <string name="settings_crossfade">Durasi Crossfade</string>
+    <string name="settings_audio_quality">Kualitas Pilihan</string>
+    <string name="settings_lockscreen_lyrics">Lirik Layar Kunci Otomatis</string>
+    <string name="settings_ls_enable">Aktifkan Lirik Layar Kunci</string>
+    <string name="settings_ls_current">Tampilkan Baris Saat Ini</string>
+    <string name="settings_ls_next">Pratinjau Baris Berikutnya</string>
+    <string name="settings_ls_track_info">Tampilkan Info Lagu</string>
+    <string name="settings_ls_hide_privacy">Sembunyikan di Layar Kunci Aman</string>
+    <string name="settings_ls_note">Menggunakan Android MediaSession resmi &amp; notifikasi media yang diperluas. Tampilan dapat berbeda antar perangkat.</string>
+    <string name="settings_security">Keamanan</string>
+    <string name="settings_biometric_lock">Kunci Aplikasi Biometrik</string>
+    <string name="settings_set_pin">Atur PIN Cadangan</string>
+    <string name="settings_legal">Privasi &amp; Ketentuan</string>
+    <string name="settings_about">Tentang NESIX</string>
+
+    <!-- Feedback -->
+    <string name="feedback_title">Feedback ke Developer</string>
+    <string name="feedback_category">Kategori</string>
+    <string name="feedback_subject">Subjek</string>
+    <string name="feedback_description">Deskripsi</string>
+    <string name="feedback_include_device">Sertakan model perangkat untuk diagnostik</string>
+    <string name="feedback_submit">Kirim Feedback</string>
+    <string name="feedback_history">Riwayat Laporan</string>
+    <string name="feedback_note">Laporan disimpan aman di Firestore dan diteruskan ke bot Telegram developer melalui server. Token bot tidak disimpan di APK.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_share_status">Bagikan status mendengarkan</string>
+    <string name="profile_edit">Edit Profil</string>
+
+    <!-- Widgets -->
+    <string name="widget_compact_name">NESIX Pemutar Ringkas</string>
+    <string name="widget_expanded_name">NESIX Pemutar Lengkap</string>
+    <string name="widget_lyrics_name">NESIX Lirik Live</string>
+    <string name="widget_empty_title">Tidak ada lagu diputar</string>
+    <string name="widget_empty_subtitle">Ketuk untuk membuka NESIX</string>
+
+    <!-- Service -->
+    <string name="notification_channel_name">Pemutaran NESIX</string>
+    <string name="notification_channel_desc">Kontrol dan lirik langsung untuk lagu yang sedang diputar</string>
+    <string name="cd_artwork">Sampul album</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_play">Putar</string>
+    <string name="cd_pause">Jeda</string>
+    <string name="cd_next">Lagu berikutnya</string>
+    <string name="cd_previous">Lagu sebelumnya</string>
+    <string name="cd_like">Sukai lagu</string>
+    <string name="cd_shuffle">Acak antrean</string>
+    <string name="cd_repeat">Ulangi antrean</string>
+    <string name="cd_more">Opsi lainnya</string>
+</resources>

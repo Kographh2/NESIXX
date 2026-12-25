@@ -1,0 +1,1382 @@
+# NESIX — MASTER PRODUCTION DEVELOPMENT PROMPT
+## Premium Android Music Player, Lyrics & Social Listening Platform
+
+Bertindaklah sebagai Senior Android Engineer, Full-Stack Developer, Software Architect, UI/UX Designer, dan Firebase Specialist.
+
+Bangun aplikasi musik bernama **NESIX**, sebuah premium music listening platform dengan pengalaman mendengarkan musik, lirik karaoke real-time, playlist pribadi, audio customization, offline playback, dan collaborative listening.
+
+Aplikasi harus memiliki kualitas seperti produk musik komersial profesional. Jangan membuat sekadar prototype, landing page, atau UI mockup. Bangun aplikasi dengan sistem navigasi, database, autentikasi, pemutar musik, dan seluruh fitur yang benar-benar berfungsi.
+
+---
+
+# 1. IDENTITAS PRODUK
+
+**Nama:** NESIX
+
+**Kategori:** Music Streaming & Personal Music Player
+
+**Tagline:** Music, in your own rhythm.
+
+**Brand personality:**
+- Minimalist.
+- Premium.
+- Modern.
+- Elegant.
+- Personal.
+- Immersive.
+
+**Color palette:**
+- Primary background: #000000
+- Secondary background: #111111
+- Surface: #181818
+- Primary text: #FFFFFF
+- Secondary text: #A0A0A0
+- Border: #292929
+- Light mode background: #FFFFFF
+- Light mode surface: #F5F5F5
+- Light mode text: #000000
+
+Dilarang menggunakan warna neon, aksen hijau Spotify, ungu neon, cyan, gradient mencolok, atau warna dekoratif yang tidak sesuai identitas NESIX.
+
+Gunakan grayscale sebagai identitas visual utama.
+
+---
+
+# 2. WAJIB: ANALISIS DAN INTEGRASI DUA SOURCE CODE
+
+Sebelum menulis kode baru, ekstrak, pelajari, dan audit kedua file ZIP yang disediakan:
+
+1. CODE SPOTIFY MUSIC.zip
+2. CODE LYRICS SEARCH.zip
+
+Keduanya merupakan source code referensi yang harus menjadi dasar migrasi dan pengembangan NESIX.
+
+Jangan membuang fitur yang sudah tersedia tanpa alasan teknis.
+
+## A. Integrasi dari CODE SPOTIFY MUSIC
+
+Pelajari dan migrasikan fungsi berikut:
+
+- Sistem music player.
+- YouTube IFrame Player integration yang sudah ada.
+- Sistem pencarian lagu.
+- Rekomendasi musik di halaman Home.
+- Recent music.
+- Mini player.
+- Expanded player.
+- Play dan pause.
+- Next dan previous.
+- Progress bar.
+- Seek audio.
+- Duration dan current playback time.
+- Media Session API sebagai referensi implementasi kontrol media.
+- Liked songs.
+- Playlist pribadi.
+- Membuat playlist.
+- Mengubah nama playlist.
+- Mengubah cover playlist.
+- Menambahkan lagu ke playlist.
+- Menghapus lagu dari playlist.
+- Library management.
+- Automatic recommendations.
+
+## B. Integrasi dari CODE LYRICS SEARCH
+
+Migrasikan dan kembangkan:
+
+- Music search.
+- Lyrics search.
+- Lyrics retrieval.
+- Album information.
+- Charts dan rekomendasi.
+- Song metadata.
+- Artist information.
+- Lyrics detail page.
+- Lyrics collection.
+- Search result management.
+
+Pertahankan fungsi yang relevan, tetapi refactor agar cocok dengan arsitektur Android native.
+
+## C. Ketentuan migrasi
+
+- Jangan sekadar menyalin HTML dan JavaScript ke aplikasi Android.
+- Migrasikan business logic ke arsitektur yang sesuai.
+- Audit endpoint backend yang tersedia.
+- Periksa dependensi dan keamanan API.
+- Pertahankan kompatibilitas data jika memungkinkan.
+- Jangan menghilangkan fitur yang sudah berjalan.
+- Jangan membuat ulang fitur yang sebenarnya sudah tersedia tanpa alasan.
+- Jangan membuat data musik palsu untuk menutupi fitur yang belum selesai.
+
+Hasil akhirnya harus menjadi satu aplikasi NESIX dengan satu sistem terpadu, bukan dua aplikasi yang ditempelkan.
+
+---
+
+# 3. KETENTUAN SUMBER MUSIK
+
+NESIX tidak menggunakan fitur impor atau sinkronisasi playlist dari Spotify maupun YouTube Music.
+
+HAPUS SEPENUHNYA:
+
+- Spotify account connection.
+- Spotify playlist import.
+- Spotify playlist synchronization.
+- YouTube Music account connection.
+- YouTube Music playlist import.
+- YouTube Music playlist synchronization.
+- OAuth Spotify.
+- OAuth YouTube Music.
+- Fitur migrasi koleksi otomatis dari kedua layanan tersebut.
+
+Playlist NESIX harus dikelola secara mandiri melalui database NESIX.
+
+## Sistem sumber musik
+
+Buat arsitektur Music Source Provider yang modular.
+
+Prioritaskan:
+
+1. Audio file lokal milik pengguna.
+2. Audio yang diunggah pengguna dan disimpan secara sah.
+3. Katalog musik dari penyedia yang memberikan akses playback resmi.
+4. Sumber audio berlisensi yang dapat diintegrasikan melalui API resmi.
+5. YouTube hanya sebagai integrasi opsional untuk pencarian metadata atau playback melalui mekanisme resmi yang diizinkan.
+
+Jangan menggunakan endpoint privat, scraping untuk mengakali pembatasan layanan, atau metode untuk mengunduh dan mengekstrak audio YouTube.
+
+Jangan mengklaim seluruh katalog musik tersedia jika belum ada penyedia katalog dan lisensi yang mendukungnya.
+
+Buat sistem provider interface sehingga sumber musik dapat ditambahkan tanpa mengubah keseluruhan aplikasi.
+
+---
+
+# 4. ANDROID TECHNOLOGY STACK
+
+Gunakan arsitektur native Android.
+
+**Frontend:**
+- Kotlin.
+- Jetpack Compose.
+- Material 3 dengan custom design system.
+- Navigation Compose.
+- Coroutines.
+- Flow.
+- ViewModel.
+- Hilt dependency injection.
+
+**Audio engine:**
+- AndroidX Media3 ExoPlayer.
+- MediaSession.
+- MediaLibraryService jika diperlukan.
+- Audio focus management.
+- Background playback service.
+- Audio effects integration.
+
+**Database dan backend:**
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Messaging.
+- Cloud Functions.
+- Firebase App Check.
+- Firebase Analytics dengan persetujuan pengguna.
+
+**Local storage:**
+- Room Database.
+- DataStore.
+- Android Download Manager atau mekanisme download internal yang aman.
+- Android Keystore.
+
+**Networking:**
+- Retrofit.
+- OkHttp.
+- Kotlin Serialization.
+
+Gunakan clean architecture dengan pemisahan:
+- Presentation.
+- Domain.
+- Data.
+- Core.
+- Services.
+- Features.
+
+Pastikan semua API key dan credential sensitif tidak disimpan langsung di source code aplikasi.
+
+---
+
+# 5. AUTHENTICATION
+
+Bangun sistem autentikasi lengkap.
+
+Fitur:
+- Google Sign-In melalui Firebase Authentication.
+- Email registration.
+- Email login.
+- Password reset.
+- Email verification.
+- Logout.
+- Session persistence.
+- Account deletion.
+- User profile.
+- Profile picture.
+- Username.
+- Display name.
+- Account settings.
+
+## Biometric authentication
+
+Tambahkan:
+- Fingerprint authentication.
+- Face authentication melalui Android BiometricPrompt.
+- Biometric app lock.
+- PIN fallback jika diperlukan.
+- Secure token storage melalui Android Keystore.
+
+Biometrik merupakan lapisan keamanan tambahan, bukan pengganti autentikasi utama.
+
+---
+
+# 6. HOME SCREEN
+
+Buat Home sebagai halaman utama yang personal dan dinamis.
+
+Komponen:
+
+- Greeting berdasarkan waktu.
+- Search bar.
+- Recently Played.
+- Continue Listening.
+- Your Favorites.
+- Made For You.
+- Recommended Songs.
+- Popular Music.
+- New Releases.
+- Trending Artists.
+- Recently Added.
+- Your Playlists.
+- Offline Collection.
+
+Setiap bagian harus memiliki navigasi dan interaksi nyata.
+
+Tambahkan skeleton loading, empty state, error state, dan retry action.
+
+Jangan mengisi katalog dengan data dummy setelah aplikasi terhubung ke backend.
+
+---
+
+# 7. MUSIC PLAYER
+
+Ini merupakan salah satu fitur inti NESIX.
+
+Bangun audio player menggunakan AndroidX Media3 ExoPlayer.
+
+Fitur:
+
+- Play.
+- Pause.
+- Next.
+- Previous.
+- Seek.
+- Shuffle.
+- Repeat One.
+- Repeat All.
+- Queue management.
+- Play history.
+- Playback speed.
+- Sleep timer.
+- Favorite.
+- Add to playlist.
+- Song details.
+- Artist details.
+- Album details.
+- Lyrics shortcut.
+- Queue editing.
+- Remove from queue.
+- Play next.
+- Play later.
+
+## Mini player
+
+Tampilkan mini player pada bagian bawah aplikasi.
+
+Informasi:
+- Cover album.
+- Judul lagu.
+- Nama artis.
+- Play/pause.
+- Progress indicator.
+- Expand player action.
+
+Mini player harus tetap tersedia ketika pengguna berpindah halaman.
+
+## Expanded player
+
+Buat halaman pemutar penuh dengan:
+
+- Large album artwork.
+- Track title.
+- Artist name.
+- Playback progress.
+- Playback controls.
+- Queue access.
+- Lyrics access.
+- Like button.
+- More options.
+
+Tambahkan animasi artwork yang halus dan tidak mengganggu performa.
+
+---
+
+# 8. REAL-TIME KARAOKE LYRICS
+
+Bangun sistem lirik yang sinkron dengan audio.
+
+Fitur:
+
+- Lyrics search.
+- Automatic lyrics matching.
+- Manual lyrics search.
+- Timed lyrics.
+- LRC file support.
+- Synchronized lyrics.
+- Current line highlighting.
+- Previous and next line preview.
+- Smooth lyrics scrolling.
+- Karaoke mode.
+- Fullscreen lyrics.
+- Lyrics font size adjustment.
+- Lyrics alignment.
+- Lyrics animation settings.
+- Lyrics background customization.
+
+## Real-time synchronization
+
+Gunakan timestamp lirik sebagai acuan sinkronisasi.
+
+Sistem harus:
+- Membaca timestamp setiap baris.
+- Mengikuti posisi playback.
+- Menghitung offset sinkronisasi.
+- Mendukung koreksi offset manual.
+- Menangani seek.
+- Menangani pause dan resume.
+- Menangani perubahan kecepatan pemutaran.
+- Menghindari lirik tertinggal atau melompat tidak sesuai.
+
+Jika lirik tidak tersedia:
+- Tampilkan notifikasi yang elegan.
+- Sediakan pencarian manual.
+- Jangan membuat lirik palsu.
+
+Perhatikan hak cipta lirik. Gunakan sumber yang memiliki izin atau lirik yang disediakan pengguna.
+
+## Lyrics animation
+
+Tambahkan animasi:
+- Smooth line transition.
+- Word highlighting apabila timestamp per kata tersedia.
+- Fade in/out.
+- Scale transition yang halus.
+- Active lyric focus.
+- Subtle parallax.
+- Karaoke progression.
+
+Hindari animasi berlebihan.
+
+---
+
+# 9. CUSTOM PLAYLIST SYSTEM
+
+Playlist NESIX sepenuhnya independen.
+
+Jangan menghubungkan atau mengimpor playlist Spotify maupun YouTube Music.
+
+Fitur:
+
+- Create playlist.
+- Rename playlist.
+- Delete playlist.
+- Custom cover.
+- Playlist description.
+- Add songs.
+- Remove songs.
+- Reorder songs.
+- Duplicate playlist.
+- Favorite playlist.
+- Private playlist.
+- Collaborative playlist.
+- Playlist sorting.
+- Playlist search.
+- Playlist sharing melalui link NESIX.
+- Playlist metadata.
+- Song count.
+- Total duration.
+
+Playlist disimpan ke Firestore dan disinkronkan antarperangkat pengguna.
+
+Sediakan local cache agar playlist tetap dapat dilihat ketika offline.
+
+---
+
+# 10. LISTENING SESSION — LISTEN TOGETHER
+
+Bangun fitur mendengarkan musik bersama teman secara real-time.
+
+Pengguna dapat:
+- Membuat listening room.
+- Bergabung menggunakan room code.
+- Bergabung melalui invitation link.
+- Mengundang teman.
+- Melihat daftar peserta.
+- Melihat siapa yang menjadi host.
+- Mengikuti playback host.
+- Melihat perubahan lagu.
+- Mengikuti pause dan resume.
+- Sinkronisasi posisi lagu.
+- Mengirim reaksi sederhana.
+- Meninggalkan room.
+- Menutup room.
+
+## Synchronization
+
+Gunakan Firebase Realtime Database atau mekanisme real-time yang sesuai.
+
+Data room:
+- Room ID.
+- Host ID.
+- Participants.
+- Current track.
+- Playback state.
+- Playback position.
+- Queue.
+- Last updated timestamp.
+- Room privacy.
+
+Tambahkan:
+- Host controls.
+- Guest permissions.
+- Reconnection handling.
+- Playback drift correction.
+- Room expiration.
+- Access validation.
+
+Pastikan semua peserta memiliki akses legal terhadap audio yang sedang diputar.
+
+Jangan mengirimkan atau menyimpan file audio berhak cipta tanpa izin.
+
+---
+
+# 11. AUDIO EQUALIZER
+
+Bangun equalizer manual yang benar-benar memengaruhi audio.
+
+Gunakan Android audio effects API jika didukung perangkat.
+
+Fitur:
+- 5-band atau 10-band equalizer sesuai kemampuan perangkat.
+- Frequency controls.
+- Manual gain adjustment.
+- Bass enhancement.
+- Treble adjustment.
+- Preset management.
+- Reset settings.
+
+Preset:
+- Flat.
+- Acoustic.
+- Classical.
+- Jazz.
+- Pop.
+- Rock.
+- Electronic.
+- Vocal.
+- Bass Boost.
+- Custom.
+
+Setiap slider harus memberikan perubahan audio yang dapat didengar.
+
+Jangan hanya membuat equalizer visual palsu.
+
+Tampilkan informasi ketika perangkat atau audio session tidak mendukung efek tertentu.
+
+---
+
+# 12. LOSSLESS & HIGH-RESOLUTION AUDIO
+
+Bangun dukungan audio berkualitas tinggi.
+
+Format yang perlu dipertimbangkan:
+- FLAC.
+- WAV.
+- ALAC jika decoder tersedia.
+- PCM.
+- AAC.
+- MP3.
+
+Fitur:
+- Lossless playback.
+- High-resolution file support.
+- Audio metadata.
+- Sample rate information.
+- Bit depth information jika tersedia.
+- Audio quality selector.
+- Playback quality indicator.
+
+Jangan melakukan upscaling palsu dan mengklaim kualitas audio meningkat.
+
+Pertahankan kualitas sumber selama proses decoding dan playback sejauh didukung perangkat.
+
+Tampilkan peringatan jika format, sample rate, atau output audio tidak didukung.
+
+---
+
+# 13. SEAMLESS TRANSITION & CROSSFADE
+
+Buat sistem transisi antar-track.
+
+Fitur:
+- Crossfade.
+- Configurable transition duration.
+- Gapless playback.
+- Queue preloading.
+- Smooth next track transition.
+- Audio fade in.
+- Audio fade out.
+
+Pengaturan crossfade:
+- Off.
+- 2 seconds.
+- 4 seconds.
+- 6 seconds.
+- 8 seconds.
+- 10 seconds.
+- Custom.
+
+Pastikan pergantian lagu tidak memotong audio secara tidak wajar.
+
+Gunakan kemampuan Media3 yang sesuai dan hindari konflik audio session.
+
+---
+
+# 14. OFFLINE MODE & DOWNLOAD
+
+Bangun sistem offline yang nyata.
+
+Fitur:
+- Download supported audio files.
+- Download progress.
+- Pause download.
+- Resume download.
+- Cancel download.
+- Download manager.
+- Offline library.
+- Offline playlists.
+- Downloaded lyrics.
+- Storage management.
+- Remove downloaded files.
+- Automatic offline detection.
+
+Ketika internet terputus:
+- Tampilkan offline indicator.
+- Jangan terus-menerus melakukan request yang gagal.
+- Tampilkan koleksi yang tersedia secara lokal.
+- Tetap izinkan playback file yang sudah diunduh secara sah.
+- Pertahankan queue dan playback state.
+- Sinkronkan perubahan setelah koneksi kembali.
+
+Jangan menyediakan fitur pengunduhan audio dari YouTube atau layanan lain yang tidak mengizinkannya.
+
+---
+
+# 15. ANDROID BACKGROUND PLAYBACK & LOCKSCREEN
+
+Playback harus tetap berjalan ketika:
+- Pengguna berpindah aplikasi.
+- Layar dimatikan.
+- Pengguna membuka halaman lain.
+- Perangkat berada dalam kondisi terkunci.
+
+Gunakan Foreground Service yang sesuai dengan kebijakan Android.
+
+Implementasikan:
+- MediaSession.
+- MediaStyle notification.
+- Lock screen media controls.
+- Album artwork.
+- Track title.
+- Artist.
+- Play/pause.
+- Next.
+- Previous.
+- Playback progress jika didukung.
+
+Pastikan lifecycle service benar dan playback tidak terhenti ketika Activity dihancurkan.
+
+## Lock screen lyrics
+
+Sediakan tampilan lirik berjalan melalui notifikasi media yang diperluas atau fitur lock-screen companion yang kompatibel.
+
+Jangan mengklaim Android mendukung tampilan lirik interaktif di semua lockscreen. Gunakan kemampuan sistem yang benar-benar tersedia.
+
+---
+
+# 16. HOME SCREEN WIDGETS
+
+Bangun widget Android menggunakan Jetpack Glance atau App Widgets.
+
+Widget tersedia:
+
+**Compact Widget**
+- Album artwork.
+- Song title.
+- Artist.
+- Play/pause.
+- Next.
+
+**Expanded Widget**
+- Album artwork.
+- Track details.
+- Playback progress.
+- Previous.
+- Play/pause.
+- Next.
+- Favorite.
+
+**Lyrics Widget**
+- Current lyric.
+- Next lyric preview.
+- Track title.
+
+Widget harus:
+- Menggunakan data playback aktual.
+- Memperbarui secara efisien.
+- Memiliki empty state.
+- Menangani kondisi offline.
+- Mendukung dark/light mode.
+- Menggunakan ukuran widget yang sesuai Android.
+
+Gunakan mekanisme update yang kompatibel dengan pembatasan background Android.
+
+---
+
+# 17. PWA & INSTALL EXPERIENCE
+
+Walaupun target utama adalah Android native, pertahankan pengalaman instalasi PWA untuk versi web pendamping jika web client juga dikembangkan.
+
+Fitur web:
+- Web App Manifest.
+- Service Worker.
+- Install prompt.
+- Add to Home Screen guidance.
+- Standalone display.
+- Offline app shell.
+- Cached application assets.
+
+Jangan menyamakan PWA dengan kemampuan native Android.
+
+---
+
+# 18. THEME SYSTEM
+
+Bangun sistem tema:
+
+- Light Mode.
+- Dark Mode.
+- Follow System.
+- Manual theme selection.
+
+Default:
+Follow System.
+
+Perubahan tema harus langsung diterapkan tanpa restart aplikasi.
+
+Pastikan:
+- Semua halaman mendukung tema.
+- Player mendukung tema.
+- Lyrics mendukung tema.
+- Dialog mendukung tema.
+- Widget mendukung tema.
+- Notifikasi mengikuti tampilan sistem sejauh didukung Android.
+
+Tetap gunakan identitas monokrom NESIX.
+
+---
+
+# 19. MULTI-LANGUAGE
+
+Sediakan dukungan bahasa:
+
+- Bahasa Indonesia.
+- English.
+- Tambahan bahasa melalui sistem localization.
+
+Semua teks UI harus menggunakan resource localization.
+
+Jangan menulis teks antarmuka secara hardcoded di dalam komponen.
+
+Fitur:
+- Language selection.
+- Follow system language.
+- Manual language selection.
+- Persistent language preference.
+
+---
+
+# 20. DEVELOPER FEEDBACK & TELEGRAM BOT
+
+Buat halaman Feedback to Developer.
+
+Jenis feedback:
+- Bug Report.
+- Feature Request.
+- UI/UX Feedback.
+- Audio Issue.
+- Lyrics Issue.
+- Account Issue.
+- Other.
+
+Form:
+- Category.
+- Subject.
+- Description.
+- Optional attachment.
+- App version.
+- Android version.
+- Device model jika pengguna menyetujui.
+
+## Telegram integration
+
+Buat sistem backend yang meneruskan feedback ke Telegram admin menggunakan Telegram Bot API.
+
+Alur:
+
+1. Pengguna mengirim feedback.
+2. Aplikasi mengirim data ke backend yang terautentikasi.
+3. Backend melakukan validasi.
+4. Backend menyimpan feedback ke Firestore.
+5. Cloud Function mengirim pesan ke Telegram admin.
+6. Admin menerima notifikasi.
+7. Feedback mendapatkan status tracking.
+
+Status:
+- Submitted.
+- Received.
+- In Review.
+- Resolved.
+- Rejected.
+
+Keamanan:
+- Bot token hanya disimpan di server.
+- Jangan menyimpan Telegram bot token di APK.
+- Rate limiting.
+- Input validation.
+- Spam protection.
+- Server-side authorization.
+
+---
+
+# 21. SOCIAL & USER PROFILE
+
+Bangun fitur sosial dasar.
+
+- User profile.
+- Avatar.
+- Username.
+- Display name.
+- Listening status.
+- Public playlists.
+- Private playlists.
+- Follow friends jika diperlukan.
+- Share currently playing track.
+- Share playlist.
+- Friend invitations.
+- Listening session history.
+
+Sediakan privacy controls.
+
+Pengguna harus bisa memilih apakah aktivitas mendengarkan mereka dapat dilihat orang lain.
+
+---
+
+# 22. FIREBASE DATABASE ARCHITECTURE
+
+Buat struktur database yang terorganisasi.
+
+Collections utama:
+
+users/
+- uid
+- displayName
+- username
+- email
+- photoURL
+- createdAt
+- updatedAt
+- preferences
+
+users/{uid}/likedSongs/
+- trackId
+- title
+- artist
+- artwork
+- source
+- addedAt
+
+users/{uid}/playlists/
+- playlistId
+- name
+- description
+- coverUrl
+- visibility
+- createdAt
+- updatedAt
+
+users/{uid}/downloads/
+- trackId
+- localPath
+- format
+- fileSize
+- downloadedAt
+
+users/{uid}/history/
+- trackId
+- playedAt
+- duration
+
+tracks/
+- trackId
+- title
+- artist
+- album
+- artwork
+- duration
+- sourceProvider
+- sourceId
+- audioMetadata
+
+lyrics/
+- lyricsId
+- trackId
+- language
+- format
+- content
+- source
+- updatedAt
+
+listeningRooms/
+- roomId
+- hostId
+- participants
+- currentTrack
+- playbackState
+- playbackPosition
+- queue
+- updatedAt
+- expiresAt
+
+feedback/
+- feedbackId
+- uid
+- category
+- subject
+- description
+- status
+- appVersion
+- createdAt
+
+Tambahkan Firestore Security Rules secara lengkap.
+
+Jangan mengizinkan pengguna membaca atau mengubah data privat pengguna lain tanpa izin.
+
+Jangan menyimpan file audio berukuran besar sebagai dokumen Firestore.
+
+Gunakan Firebase Storage atau penyimpanan lokal sesuai kebutuhan.
+
+---
+
+# 23. UI/UX DESIGN SYSTEM
+
+Bangun desain premium dengan karakter minimalis.
+
+Referensi kualitas:
+- Apple Music.
+- Spotify.
+- Tidal.
+- Modern Android applications.
+
+Jangan menyalin tampilan aplikasi tersebut.
+
+## Visual direction
+
+- Monochrome.
+- Black and white.
+- Subtle glass effect.
+- Clean typography.
+- Spacious layout.
+- Balanced hierarchy.
+- Smooth transitions.
+- Soft shadows.
+- Subtle borders.
+- Rounded corners yang konsisten.
+
+Glass effect hanya digunakan pada elemen tertentu:
+- Mini player.
+- Floating controls.
+- Dialog.
+- Playback overlay.
+- Bottom navigation jika sesuai.
+
+Jangan membuat seluruh halaman transparan.
+
+## Typography
+
+Gunakan tipografi modern seperti:
+- Inter.
+- Manrope.
+- SF-style sans serif alternatif yang memiliki lisensi sesuai.
+
+Gunakan:
+- Bold untuk heading penting.
+- Medium untuk judul lagu.
+- Regular untuk deskripsi.
+- Consistent line height.
+- Readable sizing.
+
+## Animations
+
+Tambahkan:
+- Shared element transitions.
+- Page transitions.
+- Artwork transitions.
+- Lyrics scrolling.
+- Button feedback.
+- Bottom sheet animations.
+- Player expansion.
+- Smooth navigation.
+- Subtle loading animations.
+
+Animasi harus halus, tidak mengganggu interaksi, dan menghormati Reduce Motion jika tersedia.
+
+Jangan menggunakan animasi lompat-lompat yang berlebihan. Jika menambahkan visualizer, gunakan gerakan audio-reactive yang subtle.
+
+---
+
+# 24. NAVIGATION STRUCTURE
+
+Gunakan bottom navigation dengan lima bagian utama:
+
+1. Home.
+2. Search.
+3. Library.
+4. Social.
+5. Profile.
+
+Halaman tambahan:
+
+- Full Player.
+- Lyrics.
+- Karaoke Mode.
+- Queue.
+- Playlist Detail.
+- Artist Detail.
+- Album Detail.
+- Listening Room.
+- Downloads.
+- Equalizer.
+- Settings.
+- Feedback.
+- About NESIX.
+
+Gunakan navigation stack yang konsisten dan back navigation yang benar.
+
+---
+
+# 25. PERFORMANCE & RELIABILITY
+
+Wajib menerapkan:
+
+- Lazy loading.
+- Image caching.
+- Pagination.
+- Database indexing.
+- Efficient Firestore queries.
+- Local caching.
+- Background task management.
+- Network retry with backoff.
+- Connection state monitoring.
+- Memory management.
+- Crash handling.
+- Playback recovery.
+- Audio focus handling.
+- Battery-conscious background processing.
+
+Pastikan aplikasi tidak membebani RAM dan baterai secara berlebihan.
+
+---
+
+# 26. SECURITY & PRIVACY
+
+Implementasikan:
+
+- Firebase App Check.
+- Firestore Security Rules.
+- Storage Security Rules.
+- Secure authentication.
+- Android Keystore.
+- HTTPS.
+- Server-side secret management.
+- Input validation.
+- Rate limiting.
+- Session validation.
+- Account deletion.
+- Privacy settings.
+
+Jangan menyimpan:
+- API secret.
+- Firebase Admin credentials.
+- Telegram bot token.
+- Private provider credentials.
+
+di dalam aplikasi Android.
+
+Sediakan Privacy Policy dan Terms of Service.
+
+---
+
+# 27. DEVELOPMENT PHASES
+
+Kerjakan pengembangan secara bertahap.
+
+**PHASE 1 — SOURCE CODE AUDIT**
+- Ekstrak kedua ZIP.
+- Analisis seluruh struktur.
+- Identifikasi fitur.
+- Audit backend.
+- Buat migration plan.
+
+**PHASE 2 — FOUNDATION**
+- Setup Android project.
+- Kotlin.
+- Jetpack Compose.
+- Firebase.
+- Navigation.
+- Design system.
+- Authentication.
+
+**PHASE 3 — MUSIC CORE**
+- Media3.
+- Player service.
+- Background playback.
+- Queue.
+- Media Session.
+- Search.
+- Home recommendations.
+
+**PHASE 4 — LYRICS**
+- Lyrics provider.
+- LRC parser.
+- Synchronization.
+- Karaoke mode.
+- Animation.
+
+**PHASE 5 — PERSONAL LIBRARY**
+- Playlist.
+- Likes.
+- History.
+- Downloads.
+- Offline mode.
+
+**PHASE 6 — AUDIO ENGINE**
+- Equalizer.
+- Crossfade.
+- Gapless playback.
+- High-resolution audio.
+
+**PHASE 7 — SOCIAL**
+- User profiles.
+- Listening rooms.
+- Real-time synchronization.
+- Sharing.
+
+**PHASE 8 — ANDROID INTEGRATION**
+- Lock screen.
+- Notifications.
+- Widgets.
+- Biometrics.
+- PWA companion.
+
+**PHASE 9 — DEVELOPER SYSTEM**
+- Feedback.
+- Telegram Bot.
+- Admin notification.
+- Feedback tracking.
+
+**PHASE 10 — QUALITY ASSURANCE**
+- Unit testing.
+- Integration testing.
+- UI testing.
+- Playback testing.
+- Offline testing.
+- Security testing.
+- Performance testing.
+- Release preparation.
+
+---
+
+# 28. ACCEPTANCE CRITERIA
+
+Aplikasi belum boleh dianggap selesai sebelum memenuhi kriteria berikut:
+
+1. Pengguna bisa mendaftar dan login menggunakan Google.
+2. Pengguna bisa melakukan pencarian lagu.
+3. Pengguna bisa memutar audio yang memiliki sumber playback resmi atau file lokal.
+4. Background playback tetap berjalan ketika layar terkunci.
+5. Mini player berfungsi di seluruh halaman.
+6. Playlist dapat dibuat, diubah, dihapus, dan disinkronkan.
+7. Lirik mengikuti posisi audio secara real-time.
+8. Karaoke mode bekerja.
+9. Equalizer benar-benar mengubah karakter audio.
+10. Crossfade berjalan sesuai durasi pilihan.
+11. File lossless yang didukung dapat diputar.
+12. File yang telah diunduh secara sah dapat diputar offline.
+13. Listening room dapat menyinkronkan playback peserta.
+14. Widget Android menampilkan informasi lagu aktual.
+15. BiometricPrompt berfungsi.
+16. Tema otomatis mengikuti sistem.
+17. Multi-language bekerja.
+18. Feedback masuk ke Firestore dan diteruskan ke Telegram.
+19. Seluruh data pengguna dilindungi Firebase Security Rules.
+20. Tidak ada impor atau sinkronisasi playlist Spotify maupun YouTube Music.
+21. Tidak ada tombol yang hanya menjadi dekorasi.
+22. Tidak ada fitur palsu atau data dummy yang diklaim berfungsi.
+23. Tidak ada API key sensitif di source code.
+24. Aplikasi dapat dibangun menjadi APK dan Android App Bundle.
+
+---
+
+# 29. FINAL DEVELOPMENT INSTRUCTIONS
+
+PENTING:
+
+- Jangan berhenti setelah membuat UI.
+- Jangan hanya menghasilkan screenshot atau prototype.
+- Jangan mengganti seluruh fitur dengan dummy data.
+- Jangan membuat tombol yang tidak memiliki fungsi.
+- Jangan menghilangkan fungsi dari kedua source code ZIP.
+- Jangan mengintegrasikan Spotify playlist atau YouTube Music playlist.
+- Jangan menggunakan scraping untuk menghindari pembatasan API.
+- Jangan mengklaim dukungan native jika hanya tersedia di PWA.
+- Jangan mengklaim lossless jika sumber audio bukan lossless.
+- Jangan mengklaim real-time jika hanya menggunakan data statis.
+
+Sebelum mulai coding, buat audit kedua ZIP dan petakan setiap fitur lama ke modul NESIX.
+
+Setelah audit selesai, mulai implementasi secara bertahap dengan kode yang benar-benar berjalan.
+
+Jika ada integrasi eksternal yang membutuhkan API key, Firebase configuration, lisensi provider, atau Telegram credentials, buat konfigurasi environment yang jelas dan dokumentasikan cara memasangnya.
+
+Jika sebuah fitur memiliki keterbatasan platform atau API, jelaskan keterbatasannya dan implementasikan alternatif yang benar-benar didukung.
+
+# 30. PREMIUM PIL LIQUID GLASS NAVIGATION BAR
+
+Bangun sistem navigasi utama NESIX menggunakan desain **Pill Liquid Glass Navigation Bar** dengan tampilan premium, minimalis, dan responsif.
+
+Navbar harus menjadi salah satu identitas visual utama NESIX.
+
+## Design Concept
+
+Gunakan:
+- Floating pill-shaped navigation bar.
+- Liquid glass effect.
+- Translucent surface.
+- Subtle background blur.
+- Thin white/black border sesuai tema.
+- Soft ambient shadow.
+- Smooth animated active indicator.
+- Elegant iconography.
+- Minimalist labels.
+- Consistent spacing.
+
+Tetap gunakan palet monokrom hitam dan putih. Dilarang menggunakan warna neon atau gradient mencolok.
+
+## Navigation Items
+
+Navbar utama berisi:
+
+1. Home.
+2. Search.
+3. Library.
+4. Social.
+5. Profile.
+
+## Interaction
+
+- Navbar menggunakan bentuk pill dengan sudut sepenuhnya rounded.
+- Active tab memiliki animated pill indicator.
+- Perpindahan tab menggunakan smooth spring animation.
+- Icon dan label berubah secara halus ketika tab aktif.
+- Touch feedback harus terasa responsif.
+- Mendukung navigasi menggunakan gesture jika sesuai.
+- Tidak mengganggu mini player.
+- Tidak menutupi konten halaman.
+- Memiliki safe area handling.
+- Responsif pada berbagai ukuran layar.
+
+## Liquid Glass Behavior
+
+Implementasikan efek visual menggunakan kemampuan native Android Compose.
+
+Gunakan:
+- Translucent surface.
+- Controlled blur.
+- Layered surfaces.
+- Subtle highlight.
+- Edge reflections yang sangat tipis.
+- Dynamic light/dark adaptation.
+
+Jangan menggunakan blur berlebihan yang membuat navbar sulit dibaca.
+
+Jika Android atau perangkat tidak mendukung efek tertentu, gunakan fallback visual yang tetap terlihat premium.
+
+## Navbar Customization
+
+Sediakan pengaturan:
+- Floating navbar.
+- Compact navbar.
+- Show/hide labels.
+- Haptic feedback.
+- Animation intensity.
+- Light/dark adaptation.
+
+Navbar harus tetap konsisten di seluruh halaman utama NESIX.
+
+---
+
+# 31. AUTOMATIC LOCKSCREEN LYRICS & NAVBAR INTEGRATION
+
+Bangun fitur **Automatic Lockscreen Lyrics** yang memungkinkan lirik lagu ditampilkan secara otomatis ketika pengguna sedang mendengarkan musik dan layar perangkat terkunci.
+
+Fitur ini harus terintegrasi dengan Android MediaSession, Media3, dan sistem notifikasi.
+
+## A. Navbar Integration
+
+Tambahkan akses khusus ke fitur Lockscreen Lyrics melalui halaman Profile atau Settings.
+
+Sediakan pengaturan:
+
+- Enable Lockscreen Lyrics.
+- Automatic Lyrics Display.
+- Show Current Lyric.
+- Show Next Lyric.
+- Show Song Information.
+- Lyrics Language.
+- Lyrics Font Size.
+- Lyrics Display Style.
+- Lyrics Synchronization Offset.
+
+Tambahkan shortcut Lockscreen Lyrics pada area pengaturan pemutar musik agar pengguna dapat mengaktifkan atau menonaktifkannya dengan cepat.
+
+Jangan memenuhi navbar utama dengan terlalu banyak tab. Fitur ini harus menjadi pengaturan atau shortcut yang dapat diakses dari antarmuka NESIX.
+
+## B. Automatic Lyrics Display
+
+Ketika pengguna:
+1. Memutar lagu.
+2. Lagu memiliki timed lyrics yang valid.
+3. Pengguna mengunci layar.
+4. Fitur Automatic Lockscreen Lyrics aktif.
+
+NESIX harus mencoba menampilkan lirik yang sedang berjalan melalui mekanisme Android yang didukung.
+
+Informasi yang ditampilkan:
+- Album artwork.
+- Song title.
+- Artist name.
+- Current lyric.
+- Next lyric preview jika didukung.
+- Playback controls.
+
+Lirik harus mengikuti timestamp audio secara real-time.
+
+## C. Synchronization Engine
+
+Gunakan satu sumber waktu yang konsisten antara Media3 ExoPlayer dan Lyrics Synchronization Engine.
+
+Implementasikan:
+- Timestamp tracking.
+- Current lyric detection.
+- Next lyric detection.
+- Playback position observer.
+- Pause/resume synchronization.
+- Seek synchronization.
+- Playback speed synchronization.
+- Manual offset correction.
+- Lyrics fallback.
+
+Jangan menggunakan timer independen yang menyebabkan lirik berjalan tidak sinkron dengan audio.
+
+## D. Android Lock Screen Compatibility
+
+PENTING:
+
+Android tidak menyediakan API universal untuk menggambar teks bebas secara langsung di atas lockscreen semua perangkat.
+
+Karena itu, implementasikan menggunakan kemampuan resmi:
+
+1. MediaSession dan MediaStyle Notification.
+2. Expanded media notification.
+3. Custom notification content jika diizinkan versi Android.
+4. Widget atau companion interface jika diperlukan.
+
+Jangan menggunakan overlay tersembunyi, accessibility abuse, atau metode yang melewati keamanan lockscreen.
+
+Jika perangkat tidak mendukung tampilan lirik penuh di lockscreen, tampilkan lirik melalui media notification yang diperluas dan sediakan alternatif melalui notification controls.
+
+Jangan mengklaim fitur berjalan pada semua perangkat jika keterbatasan sistem Android mencegahnya.
+
+## E. Automatic Update
+
+Lirik harus diperbarui berdasarkan perubahan posisi audio.
+
+Ketika:
+- Lagu berganti.
+- Lagu dijeda.
+- Lagu dilanjutkan.
+- Pengguna melakukan seek.
+- Playback dihentikan.
+- Lirik tidak tersedia.
+
+Sistem harus memperbarui informasi notifikasi secara benar.
+
+Gunakan mekanisme update yang efisien agar tidak menguras baterai.
+
+## F. Privacy & User Control
+
+Sediakan opsi:
+- Hide lyrics on lockscreen.
+- Hide sensitive song information.
+- Disable automatic display.
+- Clear notification when playback stops.
+
+Hormati pengaturan privasi notifikasi Android pengguna.
+
+## G. Acceptance Criteria
+
+Fitur dinyatakan selesai apabila:
+
+1. Lockscreen Lyrics dapat diaktifkan melalui Settings NESIX.
+2. Status pengaturan tersimpan.
+3. Playback tetap berjalan saat layar terkunci.
+4. Informasi lagu tampil pada media notification.
+5. Lirik dapat mengikuti posisi audio jika didukung tampilan notifikasi.
+6. Pause, resume, dan seek memperbarui status dengan benar.
+7. Pergantian lagu memperbarui informasi.
+8. Lirik yang tidak tersedia tidak menghasilkan teks palsu.
+9. Tidak menggunakan overlay yang melanggar keamanan Android.
+10. Fallback tersedia untuk perangkat yang tidak mendukung tampilan lirik penuh.
+
+**FINAL GOAL:**
+
+Menghasilkan NESIX sebagai premium Android music platform dengan identitas monokrom, pemutar musik native, real-time synchronized karaoke lyrics, personal playlist ecosystem, offline audio library, audio customization, social listening rooms, dan pengalaman pengguna yang konsisten, elegan, cepat, serta siap dikembangkan menuju production release.
+
+Build it as a real product, not an AI-generated demo.
